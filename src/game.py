@@ -32,6 +32,7 @@ def get_enemy_spawn_position():
 
 def check_projectile_collision(projectiles, enemies, particle_group):
     global game_score
+    global souls
     
     for projectile in projectiles:
         # Use collision_rect if available (for rotating sweeps/padded sprites), otherwise use rect
@@ -64,6 +65,7 @@ def check_projectile_collision(projectiles, enemies, particle_group):
                 # Award bonus points for kill
                 if was_alive and enemy.current_health <= 0:
                     game_score += 100
+                    souls += 1  # Increment souls count when an enemy is killed
                 
                 if projectile.destroy_on_hit:
                     projectile.kill()  # Remove projectile after hit

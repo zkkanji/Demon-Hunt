@@ -38,7 +38,7 @@ class StashLayout:
 
         button = self.equip_buttons.get(weapon)
         if button is not None:
-            button_x = visible_rect.centerx // 2 + 5
+            button_x = visible_rect.centerx - button.rect.width // 2
             button_y = visible_rect.centery + 33
             button.set_position(button_x, button_y)
             button.update(mouse_pos)

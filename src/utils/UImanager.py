@@ -32,8 +32,8 @@ class UImanager:
         self.pause_image = pygame.transform.scale(self.pause_image_raw, (self.pause_image_raw.get_width() * pause_logo_scale, self.pause_image_raw.get_height() * pause_logo_scale))
 
         # Ammo UI (anchored top-left, static coords)
-        self.ammo_logo_coords = (10, 60)
-        self.ammo_text_coords = (56, 73)
+        self.ammo_logo_coords = (10, 100)
+        self.ammo_text_coords = (56, 113)
         ammo_logo_scale = 1.5
         ammo_logo_raw = load_image("assets/misc/ammologo.png")
         self.ammo_logo = pygame.transform.scale(ammo_logo_raw, (ammo_logo_raw.get_width() * ammo_logo_scale, ammo_logo_raw.get_height() * ammo_logo_scale))
@@ -58,9 +58,18 @@ class UImanager:
         self.power_up_scale = 1.75
         self.power_up_image = None
 
+        # Souls UI
+        self.souls_logo_coords = (-1, 55)
+        self.souls_text_coords = (58, 79)
+        souls_logo_scale = 2.25
+        souls_logo_raw = load_image("assets/misc/soul-logo.png")
+        self.souls_logo = pygame.transform.scale(souls_logo_raw, (souls_logo_raw.get_width() * souls_logo_scale, souls_logo_raw.get_height() * souls_logo_scale))
+        self.souls_text = self.font_numbers.render(f"{game.souls}", True, UI_COLOR)
+
     def update(self, player):
         self.healthbar.max_value = player.max_health
         self.healthbar.update(player.current_health)
+        self.souls_text = self.font_numbers.render(f"{game.souls}", True, UI_COLOR)
         self.ammo_text = self.font_numbers.render(f"{player.weapons_inventory['gun'].ammo}/{player.ammo}", True, UI_COLOR)
         self.score_value = self.font_numbers.render(f"{game.game_score}", True, UI_COLOR)
         self.wave_value = self.font_numbers.render(f"{game.wave_number}", True, UI_COLOR)
@@ -79,6 +88,8 @@ class UImanager:
         else:
             # Always draw base UI elements
             self.healthbar.draw(self.screen)
+            self.screen.blit(self.souls_logo, self.souls_logo_coords)
+            self.screen.blit(self.souls_text, self.souls_text_coords)
             if player.weapon_equipped.weapon_type == "gun":
                 self.screen.blit(self.ammo_logo, self.ammo_logo_coords)
                 self.screen.blit(self.ammo_text, self.ammo_text_coords)
